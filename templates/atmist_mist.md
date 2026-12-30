@@ -1,17 +1,20 @@
 # Entrega Prehospitalaria — ATMIST / MIST
 
+> **Resumen Flash (lectura 10 s):** `[PRIORIDAD]` | `[RANGO ETARIO / SEXO]` | `[MOTIVO PRINCIPAL]` | **Alergias:** `[PENDIENTE]` | **Última intervención crítica:** `[PENDIENTE]`
+
 - **ID efímero de caso:** `[CASO-YYYY-XXXX]`
-- **Fecha / Hora de entrega (no DOB):** `[HH:MM]` *(usar rango o año si aplica)*
+- **Hora de entrega (sin DOB):** `[HH:MM]`
 - **Prioridad / Triaje:** `[ROJO / AMARILLO / VERDE / NEGRO / PENDIENTE]`
 - **Unidad emisora → Receptor:** `[UNIDAD]` → `[SERVICIO]`
 
 ---
 
-## A — Age / Edad y sexo clínico
-- **Rango etario / edad aprox.:** `[PENDIENTE]` *(>89 años reportar como `90+`)*
+## A — Age / Edad, sexo clínico y peso
+- **Rango etario:** `[PENDIENTE]` *(>89 años reportar como `90+`)*
 - **Sexo clínico (si aplica):** `[PENDIENTE]`
+- **Peso estimado / medido (kg):** `[PENDIENTE]` *(crítico en pediatría y vasoactivos)*
 
-## T — Time / Tiempo de incidente y llegada
+## T — Time / Línea de tiempo
 - **Inicio / evento:** `[HH:MM o PENDIENTE]`
 - **Primer contacto:** `[HH:MM o PENDIENTE]`
 - **Última actualización de vitales:** `[HH:MM o PENDIENTE]`
@@ -20,14 +23,16 @@
 - **Descripción breve:** `[PENDIENTE]`
 - **Alertas de escena / seguridad:** `[PENDIENTE]`
 
-## I — Injuries / Lesiones o hallazgos clave
+## I — Injuries / Lesiones, hallazgos y alergias
+- **Alergias (crítico):** `[PENDIENTE]`
 - **Lesiones / hallazgos sospechados:** `[PENDIENTE]`
-- **Alergias / antecedentes críticos / medicación:** `[PENDIENTE]`
+- **Antecedentes / medicación habitual:** `[PENDIENTE]`
+- **Pupilas y perfusión (llenado capilar):** `[PENDIENTE]`
 
-## S — Signs / Signos vitales (con tendencia)
-| Hora | FC (lpm) | FR (rpm) | PA (mmHg) | SpO2 (%) | Temp (°C) | Glasgow | Dolor (0-10) |
-|---|---|---|---|---|---|---|---|
-| `[HH:MM]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
+## S — Signs / Signos vitales (tendencia cronológica)
+| Hora | FC (lpm) | FR (rpm) | PA (mmHg) | SpO2 (%) + Contexto (AA/L/FiO2) | Temp (°C) | Glasgow | Dolor (0-10) | HGT (mg/dL) |
+|---|---|---|---|---|---|---|---|---|
+| `[HH:MM]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` | `[PENDIENTE]` |
 
 - **Vía aérea / Ventilación / Circulación / Neurológico:** `[PENDIENTE]`
 
@@ -40,6 +45,6 @@
 
 ## Pendientes críticos y verificación de transferencia (*Read-back*)
 - **Datos `[PENDIENTE]` por confirmar:** `[LISTAR]`
-- **Puntos confirmados por receptor (read-back):** `[ ] Alergias` `[ ] Últimos vitales` `[ ] Última intervención` `[ ] Prioridad`
-- **Revisión humana antes de transferencia:** `[ ] Confirmada por emisor`
-- **Sello de integridad (SHA-256 / HMAC, si aplica):** `[PENDIENTE]`
+- **Confirmación verbal del receptor (read-back):** `[ ] Alergias` `[ ] Tendencia vital` `[ ] Última intervención` `[ ] Prioridad` `[ ] Peso (si aplica)`
+- **Revisión humana antes de transferencia:** `[ ] Emisor` `[ ] Receptor`
+- **Envolvente de integridad (`envelope-seal`):** `[PENDIENTE]`

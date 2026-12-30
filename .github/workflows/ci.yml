@@ -8,10 +8,15 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12"]
+
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: "utf-8"
 
     steps:
       - name: Checkout repository
@@ -22,14 +27,49 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run unit tests
+      - name: Install package locally
+        run: python -m pip install --no-build-isolation .
+
+      - name: Check CLI entry point
+        run: handover-guard --help
+
+      - name: Run unit and adversarial tests
         run: python -m unittest discover -s tests -v
 
-      - name: Smoke-test CLI on synthetic examples
-        env:
-          PYTHONPATH: src
+      - name: Validate synthetic example and JSON envelope
+        shell: python
         run: |
-          python -m handover_guard.cli sanitize --input examples/raw_note_synthetic.txt --output /tmp/clean.txt --audit /tmp/audit.json
-          python -m handover_guard.cli validate --input examples/atmist_handover_synthetic.json
-          DIGEST=$(python -m handover_guard.cli seal --input examples/atmist_handover_synthetic.md | python -c "import sys, json; print(json.load(sys.stdin)['digest'])")
-          python -m handover_guard.cli verify --input examples/atmist_handover_synthetic.md --digest "$DIGEST"
+          import json, os, subprocess, sys, tempfile
+          from pathlib import Path
+
+          env = os.environ.copy()
+          env["HANDOVER_HMAC_KEY"] = "ci-smoke-test-only"
+
+          # Sanitize via stdin + wrap
+          raw = Path("examples/raw_note_synthetic.txt").read_text(encoding="utf-8")
+          p1 = subprocess.run(["handover-guard", "sanitize", "--stdin", "--wrap"], input=raw, text=True, capture_output=True, check=True, env=env)
+          assert "<nota_desidentificada>" in p1.stdout and "12345678" not in p1.stdout
+
+          # Validate synthetic JSON
+          subprocess.run(["handover-guard", "validate", "--input", "examples/atmist_handover_synthetic.json"], check=True, env=env)
+
+          # Seal and verify envelope
+          with tempfile.TemporaryDirectory() as tmp:
+              env_file = str(Path(tmp) / "env.json")
+              subprocess.run([
+                  "handover-guard", "envelope-seal",
+                  "--input", "examples/atmist_handover_synthetic.md",
+                  "--case-id", "CASO-2026-0001",
+                  "--report-type", "atmist_mist",
+                  "--require-hmac",
+                  "--output", env_file,
+              ], check=True, env=env)
+              subprocess.run([
+                  "handover-guard", "envelope-verify",
+                  "--input", "examples/atmist_handover_synthetic.md",
+                  "--envelope", env_file,
+                  "--expected-case-id", "CASO-2026-0001",
+                  "--max-age-seconds", "300",
+                  "--require-hmac",
+              ], check=True, env=env)
+          print("CI smoke test passed on", sys.platform)

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/schemas/secure-clinical-handover/v1.json",
-  "title": "Secure Clinical & Emergency Handover Payload",
+  "$id": "https://example.org/schemas/secure-clinical-handover/v2.json",
+  "title": "Secure Clinical & Emergency Handover Payload (v0.2.0)",
   "description": "Esquema desidentificado para reportes ATMIST/MIST, SBAR y Post-Incidente SCI. Alineado conceptualmente con HL7 FHIR R4 (Communication, Encounter, Observation).",
   "type": "object",
   "additionalProperties": false,
@@ -29,20 +29,26 @@
       "type": "boolean",
       "description": "Debe ser true antes de autorizar una transferencia clínica real."
     },
-    "vitals": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Observaciones numéricas opcionales (mapeables a FHIR Observation).",
-      "properties": {
-        "heart_rate_bpm": { "type": ["number", "null"], "minimum": 0, "maximum": 300 },
-        "respiratory_rate_rpm": { "type": ["number", "null"], "minimum": 0, "maximum": 80 },
-        "spo2_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
-        "systolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 320 },
-        "diastolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 220 },
-        "temperature_c": { "type": ["number", "null"], "minimum": 20, "maximum": 45 },
-        "glasgow": { "type": ["integer", "null"], "minimum": 3, "maximum": 15 },
-        "pain_score_0_10": { "type": ["integer", "null"], "minimum": 0, "maximum": 10 }
-      }
+    "allergies": {
+      "type": ["string", "null"],
+      "description": "Campo estructurado de alergias (usar [PENDIENTE] si no confirmado)."
+    },
+    "weight_kg": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 400,
+      "description": "Peso estimado o medido en kg (crítico para pediatría y vasoactivos)."
+    },
+    "vitals": { "$ref": "#/$defs/vitalSnapshot" },
+    "vitals_history": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/vitalSnapshot" },
+          { "required": ["time_hhmm"] }
+        ]
+      },
+      "description": "Serie temporal de signos vitales para visualizar tendencia clínica."
     },
     "content": {
       "type": "object",
@@ -54,6 +60,26 @@
       "properties": {
         "algorithm": { "type": "string", "enum": ["SHA-256", "HMAC-SHA256"] },
         "digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    }
+  },
+  "$defs": {
+    "vitalSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_hhmm": { "type": ["string", "null"], "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$" },
+        "heart_rate_bpm": { "type": ["number", "null"], "minimum": 0, "maximum": 300 },
+        "respiratory_rate_rpm": { "type": ["number", "null"], "minimum": 0, "maximum": 80 },
+        "spo2_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "spo2_context": { "type": ["string", "null"], "description": "Ej.: AA, CN 2 L/min, FiO2 40%." },
+        "systolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 320 },
+        "diastolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 220 },
+        "temperature_c": { "type": ["number", "null"], "minimum": 20, "maximum": 45 },
+        "glasgow": { "type": ["integer", "null"], "minimum": 3, "maximum": 15 },
+        "pain_score_0_10": { "type": ["integer", "null"], "minimum": 0, "maximum": 10 },
+        "glucose_mg_dl": { "type": ["integer", "null"], "minimum": 0, "maximum": 1500 },
+        "pupils_and_perfusion": { "type": ["string", "null"], "description": "Ej.: Isocóricas reactivas, LC < 2s." }
       }
     }
   }

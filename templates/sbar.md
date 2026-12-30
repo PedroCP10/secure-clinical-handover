@@ -1,37 +1,40 @@
 # Pase de Guardia Clínico / Enfermería — SBAR
 
+> **Resumen Flash (lectura 10 s):** `[CAMA/CÓDIGO]` | `[ALERTAS: Alergias / Aislamiento / Caídas / No RCP]` | **Prioridad actual:** `[PENDIENTE]`
+
 - **ID efímero de caso:** `[CASO-YYYY-XXXX]`
 - **Servicio / Cama (código interno):** `[PENDIENTE]`
 - **Turno / Hora de entrega:** `[HH:MM]`
-- **Nivel de riesgo / alertas (caídas, aislamiento, alergias):** `[PENDIENTE]`
+- **Estado de reanimación / limitación terapéutica:** `[RCP COMPLETA / NO RCP / LIMITACIÓN / PENDIENTE]`
+- **Precauciones de aislamiento / riesgo de caídas:** `[PENDIENTE]`
 
 ---
 
 ## S — Situation / Situación actual
-- **Motivo principal de atención / evento actual:** `[PENDIENTE]`
-- **Estado actual resumido (1–2 líneas):** `[PENDIENTE]`
+- **Motivo principal de atención / evento agudo:** `[PENDIENTE]`
+- **Estado clínico resumido (1–2 líneas):** `[PENDIENTE]`
 
 ## B — Background / Antecedentes relevantes
-- **Rango etario / sexo clínico:** `[PENDIENTE]`
-- **Antecedentes y diagnósticos de trabajo:** `[PENDIENTE]`
+- **Rango etario / sexo clínico / peso (kg):** `[PENDIENTE]` *(>89 años → `90+`)*
 - **Alergias:** `[PENDIENTE]`
-- **Dispositivos / accesos invasivos / oxígeno:** `[PENDIENTE]`
-- **Tratamiento activo clave:** `[PENDIENTE]`
+- **Diagnósticos de trabajo y antecedentes clave:** `[PENDIENTE]`
+- **Dispositivos / accesos invasivos / antigüedad (día de colocación relativo en copia IA):** `[PENDIENTE]`
+- **Soporte de oxígeno / ventilación y medicación crítica:** `[PENDIENTE]`
 
 ## A — Assessment / Valoración
-- **Signos vitales y tendencia:** `[PENDIENTE]`
-- **Balance hídrico / laboratorios o hallazgos relevantes:** `[PENDIENTE]`
+- **Signos vitales, contexto O2 y tendencia (incl. NEWS2 si aplica):** `[PENDIENTE]`
+- **Balance hídrico / glucemia (HGT) / laboratorios o imágenes relevantes:** `[PENDIENTE]`
 - **Cambios respecto al turno previo:** `[PENDIENTE]`
 
 ## R — Recommendation / Recomendaciones y pendientes
-- **Acciones inmediatas prioritarias:** `[PENDIENTE]`
-- **Reevaluaciones / controles programados (con hora):** `[PENDIENTE]`
-- **Criterios de alerta / escalamiento:** `[PENDIENTE]`
+- **Acciones inmediatas prioritarias (responsable + hora):** `[PENDIENTE]`
+- **Reevaluaciones / controles programados:** `[PENDIENTE]`
+- **Criterios claros de alerta / escalamiento:** `[PENDIENTE]`
 
 ---
 
 ## Verificación de transferencia (*Read-back*)
 - **Pendientes por confirmar:** `[LISTAR]`
-- **Confirmación verbal de recepción:** `[ ] Alergias` `[ ] Dispositivos` `[ ] Pendientes urgentes` `[ ] Plan de escalamiento`
+- **Confirmación verbal de recepción:** `[ ] Alergias` `[ ] Estado No RCP / Aislamiento` `[ ] Dispositivos` `[ ] Pendientes urgentes` `[ ] Plan de escalamiento`
 - **Revisión humana confirmada:** `[ ] Emisor` `[ ] Receptor`
-- **Sello de integridad (SHA-256 / HMAC, si aplica):** `[PENDIENTE]`
+- **Envolvente de integridad (`envelope-seal`):** `[PENDIENTE]`

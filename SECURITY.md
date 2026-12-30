@@ -4,7 +4,8 @@
 
 | Versión | Estado |
 |---|---|
-| `0.1.x` | Activa (recibe parches de seguridad) |
+| `0.2.x` | Activa (recibe parches de seguridad) |
+| `0.1.x` | Reemplazada por `0.2.x` (se recomienda actualizar) |
 
 ## Alcance y supuestos críticos
 
