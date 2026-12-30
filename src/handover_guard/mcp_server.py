@@ -26,6 +26,7 @@ from .calculators import (
     calculate_parkland_burn,
     calculate_weight_based_dose,
 )
+from .fhir_export import export_fhir_r4_bundle
 from .sanitizer import sanitize_text, wrap_untrusted_note
 from .validator import (
     create_transfer_envelope,
@@ -35,7 +36,7 @@ from .validator import (
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "handover-guard-mcp"
-SERVER_VERSION = "0.3.0"
+SERVER_VERSION = "0.4.0"
 
 
 def _require_str(args: dict[str, Any], name: str) -> str:
@@ -122,6 +123,11 @@ def _handle_envelope_verify(args: dict[str, Any]) -> dict[str, Any]:
         require_hmac=require_hmac,
     )
     return {"verified": ok, "reasons": reasons}
+
+
+def _handle_export_fhir_r4(args: dict[str, Any]) -> dict[str, Any]:
+    payload = args.get("payload")
+    return export_fhir_r4_bundle(payload)
 
 
 ToolHandler = Callable[[dict[str, Any]], dict[str, Any]]
@@ -261,6 +267,17 @@ TOOLS: list[dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "export_fhir_r4",
+        "description": "Validate and export a de-identified handover JSON payload as an HL7 FHIR R4 Bundle (LOINC/UCUM).",
+        "inputSchema": {
+            "type": "object",
+            "required": ["payload"],
+            "properties": {
+                "payload": {"type": "object", "description": "Validated structured handover JSON object."},
+            },
+        },
+    },
 ]
 
 TOOL_HANDLERS: dict[str, ToolHandler] = {
@@ -299,6 +316,7 @@ TOOL_HANDLERS: dict[str, ToolHandler] = {
         weight_kg=a.get("weight_kg"),
         tbsa_pct=a.get("tbsa_pct"),
     ),
+    "export_fhir_r4": _handle_export_fhir_r4,
 }
 
 

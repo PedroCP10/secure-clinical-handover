@@ -12,6 +12,7 @@ import os
 import sys
 from pathlib import Path
 
+from .fhir_export import export_fhir_r4_bundle
 from .sanitizer import sanitize_text, wrap_untrusted_note
 from .validator import (
     compute_digest,
@@ -169,6 +170,23 @@ def _cmd_envelope_verify(args: argparse.Namespace) -> int:
     return 0 if ok else 3
 
 
+def _cmd_export_fhir(args: argparse.Namespace) -> int:
+    raw_json = _read_text_input(args.input)
+    try:
+        payload = json.loads(raw_json)
+    except json.JSONDecodeError as exc:
+        print(f"ERROR: invalid JSON input ({exc.msg} at line {exc.lineno})", file=sys.stderr)
+        return 1
+
+    bundle = export_fhir_r4_bundle(payload)
+    rendered = json.dumps(bundle, indent=2, ensure_ascii=False) + "\n"
+    if args.output:
+        _write_private_text(args.output, rendered)
+    else:
+        sys.stdout.write(rendered)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="handover-guard",
@@ -223,6 +241,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_ev.add_argument("--max-age-seconds", type=int, help="Optional maximum envelope age in seconds.")
     p_ev.add_argument("--require-hmac", action="store_true")
     p_ev.set_defaults(func=_cmd_envelope_verify)
+
+    p_fhir = sub.add_parser(
+        "export-fhir",
+        help="Validate and export handover JSON as a de-identified HL7 FHIR R4 Bundle.",
+    )
+    p_fhir.add_argument("--input", "-i", required=True, help="Path to JSON handover file, or '-' for stdin.")
+    p_fhir.add_argument("--output", "-o", help="Optional path to write FHIR Bundle JSON (default: stdout).")
+    p_fhir.set_defaults(func=_cmd_export_fhir)
 
     return parser
 

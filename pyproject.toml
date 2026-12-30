@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "handover-guard"
-version = "0.3.0"
-description = "Zero-trust privacy gate, signed envelope validator, deterministic clinical calculators, and stdio MCP server."
+version = "0.4.0"
+description = "Zero-trust privacy gate, signed envelope validator, HL7 FHIR R4 exporter, deterministic clinical calculators, and stdio MCP server."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"

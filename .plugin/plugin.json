@@ -1,0 +1,27 @@
+{
+  "name": "secure-clinical-handover",
+  "version": "0.4.0",
+  "description": "Zero-trust clinical/EMS handover plugin bundling SKILL.md, templates, schemas, country profiles, HL7 FHIR R4 exporter, deterministic calculators, and stdio MCP server.",
+  "license": "MIT",
+  "skill": "SKILL.md",
+  "templates": [
+    "templates/atmist_mist.md",
+    "templates/sbar.md",
+    "templates/post_incident_fire_ems.md"
+  ],
+  "schemas": [
+    "schemas/handover.schema.json"
+  ],
+  "profiles": [
+    "profiles/latam_es.json"
+  ],
+  "mcpServers": {
+    "handover-guard": {
+      "command": "python",
+      "args": ["-m", "handover_guard.mcp_server"],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

@@ -69,7 +69,7 @@ class TestMCPServer(unittest.TestCase):
         # Notification produced no extra reply
         self.assertEqual(len(resps), 7)
         self.assertEqual(by_id[1]["result"]["serverInfo"]["name"], "handover-guard-mcp")
-        self.assertEqual(len(by_id[2]["result"]["tools"]), 9)
+        self.assertEqual(len(by_id[2]["result"]["tools"]), 10)
 
         gcs_payload = json.loads(by_id[3]["result"]["content"][0]["text"])
         self.assertEqual(gcs_payload["total"], 14)
@@ -134,6 +134,22 @@ class TestMCPServer(unittest.TestCase):
         )
         ver = json.loads(r2[0]["result"]["content"][0]["text"])
         self.assertTrue(ver["verified"])
+
+    def test_mcp_export_fhir_r4(self) -> None:
+        sample = json.loads((ROOT / "examples" / "atmist_handover_synthetic.json").read_text(encoding="utf-8"))
+        resp = self._exchange(
+            [
+                {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {"name": "export_fhir_r4", "arguments": {"payload": sample}},
+                }
+            ]
+        )
+        self.assertFalse(resp[0]["result"]["isError"])
+        bundle = json.loads(resp[0]["result"]["content"][0]["text"])
+        self.assertEqual(bundle["resourceType"], "Bundle")
 
 
 if __name__ == "__main__":

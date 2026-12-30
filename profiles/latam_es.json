@@ -1,0 +1,37 @@
+{
+  "profile": "latam_es",
+  "version": "1.0.0",
+  "description": "Referencia de etiquetas de identificación y normativa de datos sensibles por país (uso informativo, no asesoría legal).",
+  "countries": {
+    "PE": {
+      "name": "Perú",
+      "id_labels": ["DNI", "CE", "Pasaporte", "HC", "SIS", "EsSalud"],
+      "law_reference": "Ley N° 29733 (Ley de Protección de Datos Personales)"
+    },
+    "CO": {
+      "name": "Colombia",
+      "id_labels": ["CC", "TI", "CE", "Pasaporte", "HC", "EPS"],
+      "law_reference": "Ley 1581 de 2012"
+    },
+    "MX": {
+      "name": "México",
+      "id_labels": ["CURP", "RFC", "NSS", "INE", "Pasaporte", "HC"],
+      "law_reference": "LFPDPPP"
+    },
+    "CL": {
+      "name": "Chile",
+      "id_labels": ["RUT", "RUN", "Pasaporte", "HC", "FONASA"],
+      "law_reference": "Ley N° 19.628 / Ley de Derechos y Deberes del Paciente"
+    },
+    "AR": {
+      "name": "Argentina",
+      "id_labels": ["DNI", "CUIL", "CUIT", "Pasaporte", "HC"],
+      "law_reference": "Ley 25.326"
+    },
+    "ES": {
+      "name": "España",
+      "id_labels": ["DNI", "NIF", "NIE", "NHC", "SIP", "Pasaporte"],
+      "law_reference": "RGPD (UE) 2016/679 y LOPDGDD"
+    }
+  }
+}

@@ -36,6 +36,8 @@ flowchart LR
 - Herramientas de privacidad/integridad (`sanitize_note`, `validate_handover`, `envelope_seal`, `envelope_verify`) + 5 calculadoras deterministas (`calc_gcs`, `calc_news2`, `calc_iv_drip`, `calc_weight_based_dose`, `calc_parkland_burn`).
 - `HANDOVER_HMAC_KEY` nunca se expone como argumento de herramienta MCP (solo desde entorno del proceso local).
 
-## Roadmap hacia Fase 3 y 4
-- **Fase 3 — Puente HL7 FHIR R4:** exportación a `Bundle` (`Communication`, `Encounter`, `Observation[]` desde `vitals_history`).
-- **Fase 4 — Plugin empaquetado + perfiles por país:** reglas configurables por formato local de identificación.
+## Fase 3 y 4 completadas (`v0.4.0`) — HL7 FHIR R4, Plugin y Perfiles
+
+- **Exportador HL7 FHIR R4 (`fhir_export.py`):** convierte reportes validados en `Bundle` (`collection`) con `Patient` pseudonimizado (`PSEUDED`, solo `case_id`), `Observation[]` (LOINC/UCUM, panel PA `85354-9` con sistólica `8480-6` y diastólica `8462-4`), `AllergyIntolerance` solo si está confirmada y `Communication`.
+- **Bloqueo Fail-Closed:** `export_fhir_r4_bundle()` ejecuta primero `validate_handover_payload()` y rechaza exportar cualquier payload inválido o con PHI sin redactar.
+- **Distribución Plugin (`.plugin/plugin.json`) y perfiles (`profiles/latam_es.json`):** empaqueta Skill, plantillas, esquema, perfiles regionales y servidor MCP (`handover-guard-mcp`, 10 herramientas).

@@ -4,9 +4,10 @@
 
 | Versión | Estado |
 |---|---|
-| `0.3.x` | Activa (recibe parches de seguridad) |
-| `0.2.x` | Reemplazada por `0.3.x` (se recomienda actualizar) |
-| `0.1.x` | Reemplazada por `0.3.x` |
+| `0.4.x` | Activa (recibe parches de seguridad) |
+| `0.3.x` | Reemplazada por `0.4.x` (se recomienda actualizar) |
+| `0.2.x` | Reemplazada por `0.4.x` |
+| `0.1.x` | Reemplazada por `0.4.x` |
 
 ## Regla crítica de frontera al usar el servidor MCP (`handover-guard-mcp`)
 

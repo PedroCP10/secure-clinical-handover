@@ -7,6 +7,7 @@ from .calculators import (
     calculate_parkland_burn,
     calculate_weight_based_dose,
 )
+from .fhir_export import export_fhir_r4_bundle
 from .sanitizer import (
     RULES_VERSION,
     RedactionRule,
@@ -38,6 +39,7 @@ __all__ = [
     "compute_digest",
     "compute_hmac",
     "create_transfer_envelope",
+    "export_fhir_r4_bundle",
     "sanitize_text",
     "validate_handover_payload",
     "verify_digest",
@@ -46,4 +48,4 @@ __all__ = [
     "wrap_untrusted_note",
 ]
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

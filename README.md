@@ -1,4 +1,4 @@
-# Secure Clinical & Emergency Handover (`secure-clinical-handover` v0.3.0)
+# Secure Clinical & Emergency Handover (`secure-clinical-handover` v0.4.0)
 
 Estándar abierto, **Skill de IA** y **gate determinista de privacidad e integridad** para generar y transferir reportes clínicos y de emergencias (**ATMIST/MIST**, **SBAR** y **Post-Incidente Bomberos/EMS**) con altos estándares de seguridad de datos.
 
@@ -6,11 +6,23 @@ Estándar abierto, **Skill de IA** y **gate determinista de privacidad e integri
 
 ---
 
+## Novedades `v0.4.0` (Fase 3 & 4 — HL7 FHIR R4 + Plugin + Perfiles Regionales)
+
+- **Exportador HL7 FHIR R4 (`export-fhir` y herramienta MCP `export_fhir_r4`):** genera un `Bundle` desidentificado (`Patient` con etiqueta `PSEUDED`, `Observation[]` con códigos **LOINC/UCUM** y panel PA `85354-9`, `AllergyIntolerance` solo si la alergia está confirmada —nunca inventada si es `[PENDIENTE]`—, y `Communication`). **Bloquea la exportación** si el validador detecta PHI o valores inválidos.
+- **Empaquetado Plugin (`.plugin/plugin.json`):** manifiesto listo para distribuir `SKILL.md` + `templates/` + `schemas/` + `profiles/` + servidor `handover-guard-mcp`.
+- **Perfiles regionales ([`profiles/latam_es.json`](profiles/latam_es.json)):** referencia de etiquetas de ID y marcos normativos para Perú, Colombia, México, Chile, Argentina y España.
+
+```bash
+PYTHONPATH=src python -m handover_guard.cli export-fhir --input examples/atmist_handover_synthetic.json
+```
+
+---
+
 ## Novedades `v0.3.0` (Fase 2 — Servidor MCP local + Calculadoras exactas)
 
 - **Servidor MCP local sin dependencias (`handover-guard-mcp`, JSON-RPC 2.0 sobre `stdio`):** listo para conectar con clientes MCP usando [`mcp.example.json`](mcp.example.json).
-- **9 herramientas deterministas expuestas:**
-  - Privacidad e integridad: `sanitize_note`, `validate_handover`, `envelope_seal`, `envelope_verify` *(clave HMAC solo desde `HANDOVER_HMAC_KEY` en entorno, nunca como argumento del chat)*.
+- **10 herramientas deterministas expuestas:**
+  - Privacidad, integridad e interoperabilidad: `sanitize_note`, `validate_handover`, `envelope_seal`, `envelope_verify`, `export_fhir_r4` *(clave HMAC solo desde `HANDOVER_HMAC_KEY` en entorno, nunca como argumento del chat)*.
   - Calculadoras clínicas exactas (sin alucinaciones matemáticas): `calc_gcs` (incluye notación `T` para intubados), `calc_news2` (Escala 1 y 2 + ACVPU), `calc_iv_drip` (macro/microgotero), `calc_weight_based_dose` (con alerta de dosis máxima sin recortar silenciosamente) y `calc_parkland_burn` (fórmula de Parkland en quemaduras).
 
 > **Frontera de privacidad con MCP:** en IAs en la nube ejecuta primero `handover-guard sanitize --stdin --wrap` en local; usa `sanitize_note` vía MCP solo con modelos locales o pipelines previos al envío.
@@ -91,8 +103,8 @@ Consulta [`docs/PRIVACY_AND_COMPLIANCE.md`](docs/PRIVACY_AND_COMPLIANCE.md), [`d
 - [x] **Fase 1 (`v0.1.0`):** `SKILL.md`, plantillas, sanitizador, validador, SHA-256/HMAC, tests y CI.
 - [x] **Fase 1.5 (`v0.2.0`):** Remediación integral de auditoría multidisciplinaria (NFKC, `90+`, GPS/handles, paridad JSON Schema, `vitals_history[]`, `--stdin`, `--wrap`, envolvente firmada anti-replay, matriz CI Linux+Windows).
 - [x] **Fase 2 (`v0.3.0`):** Servidor **MCP local** (`handover-guard-mcp`) + 5 calculadoras deterministas (`GCS`, `NEWS2`, `IV Drip`, `Weight-based dose`, `Parkland burn`).
-- [ ] **Fase 3:** Exportador **HL7 FHIR R4** (`Bundle` / `Communication` / `Observation[]`).
-- [ ] **Fase 4:** Empaquetado como **Plugin** instalable en un clic + perfiles por país.
+- [x] **Fase 3 (`v0.4.0`):** Exportador **HL7 FHIR R4** (`Bundle` / `Communication` / `Observation[]` LOINC-UCUM / `AllergyIntolerance`).
+- [x] **Fase 4 (`v0.4.0`):** Manifiesto de **Plugin** (`.plugin/plugin.json`) + perfiles regionales (`profiles/latam_es.json`).
 
 ## Licencia
 

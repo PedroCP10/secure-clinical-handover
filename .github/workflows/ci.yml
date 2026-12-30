@@ -33,7 +33,7 @@ jobs:
       - name: Check CLI and MCP entry points
         run: |
           handover-guard --help
-          python -c "import handover_guard.mcp_server as m; assert len(m.TOOLS) == 9"
+          python -c "import handover_guard.mcp_server as m; assert len(m.TOOLS) == 10"
 
       - name: Run unit and adversarial tests
         run: python -m unittest discover -s tests -v
