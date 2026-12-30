@@ -30,8 +30,10 @@ jobs:
       - name: Install package locally
         run: python -m pip install --no-build-isolation .
 
-      - name: Check CLI entry point
-        run: handover-guard --help
+      - name: Check CLI and MCP entry points
+        run: |
+          handover-guard --help
+          python -c "import handover_guard.mcp_server as m; assert len(m.TOOLS) == 9"
 
       - name: Run unit and adversarial tests
         run: python -m unittest discover -s tests -v

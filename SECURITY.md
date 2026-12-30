@@ -4,8 +4,15 @@
 
 | Versión | Estado |
 |---|---|
-| `0.2.x` | Activa (recibe parches de seguridad) |
-| `0.1.x` | Reemplazada por `0.2.x` (se recomienda actualizar) |
+| `0.3.x` | Activa (recibe parches de seguridad) |
+| `0.2.x` | Reemplazada por `0.3.x` (se recomienda actualizar) |
+| `0.1.x` | Reemplazada por `0.3.x` |
+
+## Regla crítica de frontera al usar el servidor MCP (`handover-guard-mcp`)
+
+- Si usas un **LLM en la nube**, **NO** pegues notas con PHI real para que el LLM invoque `sanitize_note`: si lo haces, los datos ya salieron hacia la nube en el prompt. Ejecuta primero `handover-guard sanitize --stdin --wrap` **en tu terminal local**.
+- `sanitize_note` vía MCP está pensado para **modelos 100% locales** (ej. Open WebUI local) o clientes/scripts que lo invocan antes de enviar texto al modelo.
+- `HANDOVER_HMAC_KEY` se lee **únicamente** desde variable de entorno del proceso local; nunca se pasa como argumento de herramienta MCP.
 
 ## Alcance y supuestos críticos
 

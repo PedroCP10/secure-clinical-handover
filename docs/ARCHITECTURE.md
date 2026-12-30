@@ -30,8 +30,12 @@ flowchart LR
 4. **CLI segura (`--stdin`, `--wrap`, sin tracebacks):**
    - Permite procesar notas sin escribir PHI cruda en disco y aplica permisos `0600` en POSIX.
 
-## Roadmap hacia Fase 2 y 3
+## Fase 2 completada (`v0.3.0`) — Servidor MCP local (`handover-guard-mcp`)
 
-- **Fase 2 — Servidor MCP local (`handover-guard-mcp`):** `sanitize_note`, `validate_handover`, `envelope_seal`, `envelope_verify` y calculadoras exactas (Glasgow, NEWS2, goteo/diluciones).
+- Implementación pura en stdlib Python (**JSON-RPC 2.0 sobre `stdio`**, protocolo `2024-11-05`), sin puertos abiertos ni dependencias externas.
+- Herramientas de privacidad/integridad (`sanitize_note`, `validate_handover`, `envelope_seal`, `envelope_verify`) + 5 calculadoras deterministas (`calc_gcs`, `calc_news2`, `calc_iv_drip`, `calc_weight_based_dose`, `calc_parkland_burn`).
+- `HANDOVER_HMAC_KEY` nunca se expone como argumento de herramienta MCP (solo desde entorno del proceso local).
+
+## Roadmap hacia Fase 3 y 4
 - **Fase 3 — Puente HL7 FHIR R4:** exportación a `Bundle` (`Communication`, `Encounter`, `Observation[]` desde `vitals_history`).
 - **Fase 4 — Plugin empaquetado + perfiles por país:** reglas configurables por formato local de identificación.

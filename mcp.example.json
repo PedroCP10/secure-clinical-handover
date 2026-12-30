@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "handover-guard": {
+      "command": "python",
+      "args": ["-m", "handover_guard.mcp_server"],
+      "env": {
+        "PYTHONPATH": "C:/RUTA/AL/REPO/secure-clinical-handover/src",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

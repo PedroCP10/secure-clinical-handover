@@ -1,5 +1,12 @@
-"""Zero-trust local privacy gate and integrity validator for clinical/EMS handovers."""
+"""Zero-trust local privacy gate, integrity validator, and deterministic calculators."""
 
+from .calculators import (
+    calculate_gcs,
+    calculate_iv_drip,
+    calculate_news2,
+    calculate_parkland_burn,
+    calculate_weight_based_dose,
+)
 from .sanitizer import (
     RULES_VERSION,
     RedactionRule,
@@ -23,6 +30,11 @@ __all__ = [
     "RedactionRule",
     "SanitizationResult",
     "ValidationReport",
+    "calculate_gcs",
+    "calculate_iv_drip",
+    "calculate_news2",
+    "calculate_parkland_burn",
+    "calculate_weight_based_dose",
     "compute_digest",
     "compute_hmac",
     "create_transfer_envelope",
@@ -34,4 +46,4 @@ __all__ = [
     "wrap_untrusted_note",
 ]
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
