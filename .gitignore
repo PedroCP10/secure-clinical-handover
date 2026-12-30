@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Local clinical / incident data (NEVER commit)
+private/
+patient_data/
+audit_logs/
+*.local.*
+*.phi.*
+*.raw.*
+nota_limpia.*
+auditoria.*
+reporte.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

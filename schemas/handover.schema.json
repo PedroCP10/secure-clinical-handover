@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/secure-clinical-handover/v1.json",
+  "title": "Secure Clinical & Emergency Handover Payload",
+  "description": "Esquema desidentificado para reportes ATMIST/MIST, SBAR y Post-Incidente SCI. Alineado conceptualmente con HL7 FHIR R4 (Communication, Encounter, Observation).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "report_type",
+    "human_review_confirmed",
+    "content"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{3,31}$",
+      "description": "Identificador efímero del caso (ej. CASO-2026-0042). Nunca DNI/NHC/MRN."
+    },
+    "report_type": {
+      "type": "string",
+      "enum": ["atmist_mist", "sbar", "post_incident_fire_ems"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["ROJO", "AMARILLO", "VERDE", "NEGRO", "PENDIENTE"]
+    },
+    "human_review_confirmed": {
+      "type": "boolean",
+      "description": "Debe ser true antes de autorizar una transferencia clínica real."
+    },
+    "vitals": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Observaciones numéricas opcionales (mapeables a FHIR Observation).",
+      "properties": {
+        "heart_rate_bpm": { "type": ["number", "null"], "minimum": 0, "maximum": 300 },
+        "respiratory_rate_rpm": { "type": ["number", "null"], "minimum": 0, "maximum": 80 },
+        "spo2_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "systolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 320 },
+        "diastolic_bp_mmhg": { "type": ["number", "null"], "minimum": 0, "maximum": 220 },
+        "temperature_c": { "type": ["number", "null"], "minimum": 20, "maximum": 45 },
+        "glasgow": { "type": ["integer", "null"], "minimum": 3, "maximum": 15 },
+        "pain_score_0_10": { "type": ["integer", "null"], "minimum": 0, "maximum": 10 }
+      }
+    },
+    "content": {
+      "type": "object",
+      "description": "Campos específicos según report_type. Datos ausentes deben usar [PENDIENTE]."
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["SHA-256", "HMAC-SHA256"] },
+        "digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    }
+  }
+}

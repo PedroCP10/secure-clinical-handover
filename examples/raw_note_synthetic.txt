@@ -1,0 +1,15 @@
+NOTA DE PRUEBA 100% SINTÉTICA (DATOS FICTICIOS)
+Paciente: Juan Pérez Prueba, DNI: 12345678, FN: 1985-04-12
+Teléfono: +51 999 888 777
+Correo: juan.prueba@example.com
+Dirección: Av. Los Ejemplos 456, Dpto 202
+Placa: ABC-123
+Familiar: María Prueba
+Contacto de emergencia: 987654321
+
+Caso: Dolor torácico opresivo de inicio a las 14:15 mientras caminaba.
+Llegada unidad: 14:28.
+Antecedentes: hipertensión reportada. Alergias: no recuerda.
+Signos vitales 14:30: FC 104 lpm, FR 22 rpm, PA 150/92 mmHg, SpO2 94% aire ambiente, Glasgow 15, Dolor 7/10.
+Intervención 14:32: Oxígeno por cánula nasal 2 L/min, vía periférica permeable.
+Pendiente: ECG de 12 derivaciones y verificación de medicación habitual.

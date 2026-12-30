@@ -1,0 +1,24 @@
+{
+  "case_id": "CASO-2026-0001",
+  "report_type": "atmist_mist",
+  "priority": "AMARILLO",
+  "human_review_confirmed": true,
+  "vitals": {
+    "heart_rate_bpm": 104,
+    "respiratory_rate_rpm": 22,
+    "spo2_pct": 94,
+    "systolic_bp_mmhg": 150,
+    "diastolic_bp_mmhg": 92,
+    "temperature_c": null,
+    "glasgow": 15,
+    "pain_score_0_10": 7
+  },
+  "content": {
+    "age_band": "40-49 años",
+    "time_of_incident": "14:15",
+    "mechanism_or_complaint": "Dolor torácico opresivo durante deambulación",
+    "injuries_or_findings": "Dolor 7/10; sin trauma reportado; alergias [PENDIENTE]",
+    "signs_vitals": "14:30 - FC 104, FR 22, PA 150/92, SpO2 94% AA, Glasgow 15",
+    "treatments": "14:32 - Oxígeno cánula nasal 2 L/min; vía periférica permeable; ECG [PENDIENTE]"
+  }
+}
